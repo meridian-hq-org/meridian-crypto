@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- meridian_crypto_test.html: loads sodium.js before the test runs, the
+     default generated harness has no way to do this, so the suite hangs
+     forever waiting for a JS global that never appears. -->
+<html>
+  <head>
+    <title>meridian_crypto test</title>
+    <script src="sodium.js"></script>
+    <link rel="x-dart-test" href="meridian_crypto_test.dart">
+    <script src="packages/test/dart.js"></script>
+  </head>
+  <body></body>
+</html>

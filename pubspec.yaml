@@ -1,0 +1,18 @@
+name: meridian_crypto
+description: "Shared encryption package for the Meridian mobile app and facilitator web app."
+version: 0.0.1
+homepage:
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  meta: ^1.17.0
+  sodium: ^4.0.2+1
+
+dev_dependencies:
+  test: ^1.25.0
+  lints: ^5.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec

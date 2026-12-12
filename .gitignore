@@ -24,6 +24,8 @@ doc/api/
 *.js_
 *.js.deps
 *.js.map
+# libsodium.js web test fixture, required for dart test -p chrome to pass.
+!test/sodium.js
 
 .flutter-plugins
 .flutter-plugins-dependencies
