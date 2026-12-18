@@ -111,6 +111,15 @@ void main() {
       },
     );
 
+    test('SealedBytes survives a round trip through toBytes/fromBytes', () {
+      final masterKey = crypto.generateSymmetricKey();
+      final moduleKey = crypto.generateSymmetricKey();
+      final wrapped = crypto.wrapKey(keyToWrap: moduleKey, wrappingKey: masterKey);
+      final restored = SealedBytes.fromBytes(wrapped.toBytes());
+      final unwrapped = crypto.unwrapKey(wrapped: restored, wrappingKey: masterKey);
+      expect(unwrapped.extractBytes(), moduleKey.extractBytes());
+    });
+
     test(
       'a passphrase-derived key is the same every time for the same salt',
       () {

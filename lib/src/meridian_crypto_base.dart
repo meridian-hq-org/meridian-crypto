@@ -9,6 +9,24 @@ class SealedBytes {
 
   final Uint8List nonce;
   final Uint8List cipherText;
+
+  /// Single-blob form for a database column: one length byte, the nonce, then the ciphertext.
+  Uint8List toBytes() {
+    final result = Uint8List(1 + nonce.length + cipherText.length);
+    result[0] = nonce.length;
+    result.setRange(1, 1 + nonce.length, nonce);
+    result.setRange(1 + nonce.length, result.length, cipherText);
+    return result;
+  }
+
+  /// Reverses [toBytes].
+  factory SealedBytes.fromBytes(Uint8List bytes) {
+    final nonceLength = bytes[0];
+    return SealedBytes(
+      nonce: bytes.sublist(1, 1 + nonceLength),
+      cipherText: bytes.sublist(1 + nonceLength),
+    );
+  }
 }
 
 /// A facilitator or client key pair, as created once per browser or device.
